@@ -8,7 +8,7 @@
 ## Contents
 
 - [Getting started](#getting-started)
-- [Account and sync](#account-and-sync)
+- [Sync and settings](#sync-and-settings)
 - [Views](#views)
 - [Tasks](#tasks)
 - [Search, filters and sorting](#search-filters-and-sorting)
@@ -29,13 +29,13 @@
 
 Everything is saved automatically in your browser as you type.
 
-## Account and sync
+## Sync and settings
 
-By default your data lives only in this browser. **Account & Sync** (blue
+By default your data lives only in this browser. **Sync & Settings** (blue
 button at the bottom of the sidebar, or the status pill in the top bar)
 connects your Google Drive for multi-device sync — still with no DoTo server:
 
-1. Open Account & Sync and press **Sign in with Google** (the app ships with
+1. Open Sync & Settings and press **Sign in with Google** (the app ships with
    its own client ID — no setup needed; only repo forks need their own).
 2. **Sign in with Google**, then **Sync now**.
 3. From then on: changes upload automatically a few seconds after you make
@@ -52,8 +52,8 @@ How it works and what to expect:
 - Deletes sync too. The navbar pill shows `Not synced yet`, `Syncing…`,
   or `Synced Xs ago`.
 - Signing out keeps a full copy on that device; signing back in merges it.
-- Account dialog → **History** shows a log of recent sync events (pushes, pulls, conflicts, errors).
-- Import / Export moved into the Account dialog (same JSON backup as before).
+- Sync dialog → **History** shows a log of recent sync events (pushes, pulls, conflicts, errors).
+- Import / Export moved into the Sync dialog (same JSON backup as before).
 
 ## Views
 
@@ -73,7 +73,7 @@ Switch views from the sidebar, or press `g` then `h` / `b` / `c` / `t`.
 - **Complete**: the circle on the row, or select it and press `x`. Deleted or completed-by-mistake items can be undone from the toast popup.
 - **Details**: click a row (or select + `Enter`) for notes, due date + time, repeat rules, color, weight, importance, external reference (URL or ticket number), list assignment and subtasks.
 - **Rename inline**: double-click the title.
-- **Color**: tap the color dot on the row. **Weight / Importance**: tap the badges on the row.
+- **Color**: tap the color dot on the row. Colors carry your own labels (Sync & Settings → Color labels, e.g. red for Home, blue for Work). **Weight / Importance**: tap the badges on the row.
 - **Move**: drag onto another task, board column, sidebar list or the empty list area — or use the move button on the row, or the List selector in details.
 - **Repeat**: daily, weekly (optionally on chosen weekdays), monthly, yearly, or custom "every N days/weeks/months/years". Completing a dated repeating task schedules the next occurrence and resets its subtasks.
 - **Subtasks**: in the details panel, with a `done/total` progress badge on the row.
@@ -128,7 +128,7 @@ Press `Ctrl+K` (or `Cmd+K` on Mac) — it works even while typing. Start typing 
 ## Import and export
 
 - **Export JSON** (sidebar): downloads `doto-export-YYYY-MM-DD.json` with lists, tasks and time records. Back these up — your data lives only in this browser.
-- **Import** (Account dialog, multi-select): pick the source — **Auto-detect**,
+- **Import** (Sync dialog, multi-select): pick the source — **Auto-detect**,
   **DoTo backup**, or **Google Tasks** — then choose files. Accepts DoTo exports
   (appended as new lists) and Google Takeout Tasks exports (full backups, per-list files, or bare arrays). Starred Google tasks become high importance, links become external references, parents become subtasks, recurring series collapse to one repeating task.
 
@@ -154,7 +154,7 @@ Installing requires the hosted `https://` address — it does not work from a do
 Only from a JSON export (sidebar → Export JSON). Export regularly; there is no cloud copy.
 
 **Does it sync between phone and desktop?**
-Yes — via Account & Sync (Google Drive). Sign in on each device and both stay merged.
+Yes — via Sync & Settings (Google Drive). Sign in on each device and both stay merged.
 
 **Can I share a list with someone?**
 Not yet — export the JSON and send them the file; they can import it.
@@ -165,7 +165,7 @@ Most common cause: the Google Drive API is not enabled for your Cloud project
 make sure you ticked the Drive checkbox on Google's consent screen and that
 sign-in popups are not blocked. If the Google window opens and closes with
 nothing happening, allow popups for this site and try again — the exact
-reason is recorded under Account → History.
+reason is recorded under Sync → History.
 
 **The weather card is empty.**
 It needs location permission (or IP-based fallback) and internet. Everything else works offline.
@@ -174,7 +174,7 @@ It needs location permission (or IP-based fallback) and internet. Everything els
 Open the app with internet — it checks for updates on launch and shows an
 **Update** button when one is ready. If it stays stuck (iOS has no
 hard-refresh), remove the home-screen icon and re-add it. You can also force it:
-sidebar → **Update** next to Account & Sync wipes the offline cache and
+sidebar → **Update** next to Sync & Settings wipes the offline cache and
 reloads the newest version.
 
 **Where do I report a bug or ask for a feature?**
