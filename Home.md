@@ -179,7 +179,10 @@ Most common cause: the Google Drive API is not enabled for your Cloud project
 make sure you ticked the Drive checkbox on Google's consent screen and that
 sign-in popups are not blocked. If the Google window opens and closes with
 nothing happening, allow popups for this site and try again — the exact
-reason is recorded under Sync → History.
+reason is recorded under Sync → History. That History page also has a
+**Copy diagnostics** button: if sync looks wrong (e.g. pill says sign-in is
+needed while the dialog shows you signed in), open it right after the failure
+and send the text — it shows token state, last sync and recent events.
 
 **The weather card is empty.**
 It needs location permission (or IP-based fallback) and internet. Everything else works offline.
