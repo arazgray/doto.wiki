@@ -190,7 +190,10 @@ It needs location permission (or IP-based fallback) and internet. Everything els
 **My phone shows an old version of the app.**
 Open the app with internet — it checks for updates on launch and shows an
 **Update** button when one is ready. To force it any time: sidebar bottom row
-→ **Update** wipes the offline cache and reloads the newest version. If it
+→ **Update** wipes the offline cache and reloads the newest version. If the
+update toast keeps coming back instead of finishing, it escalates by itself:
+after two tries the button becomes **Full refresh**, which does the same
+cache wipe. Every step is logged under Sync → History. If it
 stays stuck (iOS has no hard-refresh), remove the home-screen icon and re-add it.
 
 **Where do I report a bug or ask for a feature?**
