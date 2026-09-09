@@ -11,6 +11,7 @@
 - [Sync and settings](#sync-and-settings)
 - [Views](#views)
 - [Tasks](#tasks)
+- [Reminders](#reminders)
 - [Search, filters and sorting](#search-filters-and-sorting)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Command palette](#command-palette)
@@ -26,7 +27,8 @@
 1. Open <https://arazgray.github.io/doto/> in any modern browser.
 2. You start with one list, **General**, holding a single **Example Task** with every field filled in — open it, then delete it when ready.
 3. Click the menu button (top left) to open the sidebar — or on touch screens,
-   drag right starting anywhere in the left half — then **Create new list** for your own categories.
+   drag right starting in the left half (this also works in Board view when
+   the columns are scrolled fully left) — then **Create new list** for your own categories.
 4. Type in the **Add a task** bar and press Enter. Done — that is 90% of the app.
 
 Everything is saved automatically in your browser as you type.
@@ -56,6 +58,8 @@ How it works and what to expect:
 - If the same task or list was edited on two devices between syncs, the
   newest version applies immediately — then a dialog shows each conflict
   with a field-by-field diff so you can keep your version or take Drive's.
+  **Later** dismisses the dialog without changing the applied version (it
+  stays queued until you open Sync again or the next pull).
 - Signing out keeps a full copy on that device; signing back in merges it.
 - **Pull to refresh**: on touch devices, drag down from the very top of any
   page and release to force a Drive sync.
@@ -69,20 +73,20 @@ How it works and what to expect:
 
 | View | What it is for |
 | ---- | -------------- |
-| **Home** | Greeting, stat cards (open / overdue / due today / completed / tracked today), today's weather, a daily quote, and sections: Overdue, Today's tasks, Most important first, Heavy lifting. |
+| **Home** | Greeting, stat cards (open / overdue / due today / completed / tracked today), today's weather, a daily quote (tap refresh for a new one), a Notifications section for fired reminders, and sections: Overdue, Today's tasks, Most important first, Heavy lifting. The Home sidebar row carries a red badge counting unseen notifications — tapping Home marks them read. |
 | **List** | One category at a time: add bar with quick presets, open tasks, collapsible Completed section. |
 | **Board** | Kanban columns — one per list. Drag tasks between columns, add per column, reorder columns by their grip. |
 | **Calendar** | Month grid with task chips, a Year overview with busy dots, and a day agenda with its own add box. Drag a task onto a day to reschedule it. |
 | **Time** | Stopwatch per task (play / pause / stop). The timer survives reloads. |
 
-Switch views from the sidebar, or press `g` then `h` / `b` / `c` / `t`.
+Switch views from the sidebar, the command palette, or press `g` then `h` / `b` / `c` / `t`.
 
 ## Tasks
 
 - **Create**: the add bar (or per-column / agenda boxes), the Home **New**
   button, the `n` key, or the command palette (`Ctrl+K`).
 - **Complete**: the circle on the row, or select it and press `x`. Deleted or completed-by-mistake items can be undone from the toast popup.
-- **Details**: click a row (or select + `Enter`) for notes, due date + time, repeat rules, color, weight, importance, external reference (URL or ticket number), list assignment and subtasks.
+- **Details**: click a row (or select + `Enter`) for notes, due date + time, repeat rules, color, weight, importance, external reference (URL or ticket number), list assignment and subtasks. On mobile the panel slides up as a bottom sheet. Everything saves as you type; **Save** closes the panel and forces a sync push, while **Mark complete** toggles completion.
 - **Rename inline**: double-click the title.
 - **Color**: tap the color dot on the row. Colors carry your own labels, and
   you can add fully custom colors too (Sync & Settings → Color labels, e.g.
@@ -95,6 +99,25 @@ Switch views from the sidebar, or press `g` then `h` / `b` / `c` / `t`.
 - **Repeat**: daily, weekly (optionally on chosen weekdays), monthly, yearly, or custom "every N days/weeks/months/years". Completing a dated repeating task schedules the next occurrence and resets its subtasks.
 - **Subtasks**: in the details panel, with a `done/total` progress badge on the row.
   The first few subtasks also show under the task title everywhere — tap one to toggle it.
+
+## Reminders
+
+Open Details → Reminder and pick how far in advance: 1 or 5 or 30 minutes,
+1 or 3 hours, or 1 day. The reminder counts back from the due date + time
+(a dateless time defaults to 9:00 AM); without a due date there is nothing
+to count back from.
+
+Sign in with Google (the same **Sign in** as sync) and reminders run in the
+background — no extra Calendar setup. The app keeps a dedicated **"DoTo"**
+Google calendar for them (created automatically; if your reminders previously
+fell back to your main calendar, one Sync now moves them over). The event updates when you edit the
+task and disappears when you complete or delete the task, or switch the
+reminder off. Moving the due date moves the reminder with it, and
+completing a repeating task carries the reminder to the next occurrence.
+
+Once a reminder's time passes it also shows up in the **Notifications**
+section on Home — the Home sidebar row carries a red unread badge, and
+tapping Home marks everything read and clears the app-icon badge.
 
 ## Search, filters and sorting
 
@@ -115,7 +138,7 @@ Shortcuts work when you are not typing in a field. Press `?` anywhere to see thi
 | `Up` / `Down` | Move selection (once a task is selected) |
 | `Enter` | Open selected task |
 | `x` | Complete / reopen selected task |
-| `Del` | Delete selected task (undoable) |
+| `Del` | Delete selected task (undoable). On Mac this is the Delete key (sends Backspace). On Windows/Linux only the Delete key deletes — Backspace does not. |
 | `g` then `h` | Go to Home |
 | `g` then `b` | Go to Board |
 | `g` then `c` | Go to Calendar |
@@ -160,6 +183,9 @@ DoTo is installable (PWA) and works offline once installed:
 - **Desktop Chrome / Edge**: install icon in the address bar, or menu → Save and share → Install.
 - **Android Chrome**: menu → Install app / Add to Home screen.
 - **iPhone / iPad**: Share → Add to Home Screen for a fullscreen icon on your home screen.
+  In the installed app, Google sign-in uses a full-page redirect (popups
+  cannot return to a home-screen app, so Sync now would spin forever) — you
+  leave to Google and come straight back signed in and syncing.
 
 Installing requires the hosted `https://` address — it does not work from a downloaded `file://` copy.
 
@@ -179,17 +205,31 @@ DoTo is static — no server, no build step. Fork it and host it anywhere:
 ### Your own Google client ID (for sync on your host)
 
 1. Open <https://console.cloud.google.com/> and create (or pick) a project.
-2. **APIs & Services → Library**: find and **Enable** the **Google Drive API**.
+2. **APIs & Services → Library**: find and **Enable** the **Google Drive API**
+   and the **Google Calendar API** (one sign-in covers sync + reminders).
 3. **APIs & Services → OAuth consent screen**: choose External, fill in app
-   name + support email, and add these two scopes:
+   name + support email, and add these five scopes:
    - `https://www.googleapis.com/auth/drive.appdata`
    - `https://www.googleapis.com/auth/userinfo.email`
+   - `https://www.googleapis.com/auth/calendar.events`
+   - `https://www.googleapis.com/auth/calendar.calendarlist.readonly`
+     (`calendar.events` alone cannot call `calendarList.list` — without the
+     readonly list scope every calendar lookup answers 403
+     `ACCESS_TOKEN_SCOPE_INSUFFICIENT`.)
+   - `https://www.googleapis.com/auth/calendar.app.created`
+     (lets the app create its own secondary "DoTo" calendar via
+     `calendars.insert` — without it reminders fall back to your main
+     calendar.)
    - Under Test users, add your Gmail address. New projects start in Testing
      mode — only listed users can sign in, and sign-in expires about weekly.
 4. **APIs & Services → Credentials → Create Credentials → OAuth client ID** →
    application type **Web application**. Under **Authorized JavaScript
    origins** add your exact site address, e.g. `https://<you>.github.io`
-   (address only, no path at the end), then Create and copy the client ID
+   (address only, no path at the end). Under **Authorized redirect URIs**
+   add your exact app address **with** the path, e.g.
+   `https://<you>.github.io/doto/` — the installed home-screen app signs in
+   via a full-page redirect, and Google refuses it (`redirect_uri_mismatch`)
+   without this entry. Then Create and copy the client ID
    (it ends with `.apps.googleusercontent.com`).
 5. In your fork, paste it into `app.js` as `GOOGLE_CLIENT_ID` (top of the
    sync section), commit and push. Bump the release trio as usual (`?v=`
@@ -202,9 +242,9 @@ there is still no DoTo server involved.
 
 ## Data and privacy
 
-- All data lives in your browser's `localStorage` (`doto-v1`): lists, tasks, time records, view, filters, color labels, your name and panel sizes. Sync metadata (`doto-sync`), sync history (`doto-sync-log`), theme (`doto-theme`) and weather location (`doto-loc`, 7-day cache) are stored separately. With Drive sync enabled, an additional copy lives in your Drive's hidden app folder.
+- All data lives in your browser's `localStorage` (`doto-v1`): lists, tasks, time records, view, filters, color labels, your name and panel sizes. Sync metadata (`doto-sync`), sync history (`doto-sync-log`), notification read state (`doto-notif-seen`), theme (`doto-theme`) and weather location (`doto-loc`, 7-day cache) are stored separately. With Drive sync enabled, an additional copy lives in your Drive's hidden app folder.
 - If a save ever fails validation (corrupted data), the app keeps a timestamped backup copy in your browser and starts fresh instead of breaking.
-- The network requests the app itself makes: Google Fonts, Google Identity Services + Drive API (only when you use sync), and the Home weather card (Open-Meteo, BigDataCloud, ipapi.co for location fallback). Nothing else ever leaves your device.
+- The network requests the app itself makes: Google Identity Services + Drive API (only when you use sync), and the Home weather card (Open-Meteo, BigDataCloud, ipapi.co for location fallback). Fonts and icons ship with the app and work offline. Nothing else ever leaves your device.
 
 ## FAQ
 
@@ -224,12 +264,31 @@ Not yet — export the JSON and send them the file; they can import it.
 Most common cause: the Google Drive API is not enabled for your Cloud project
 (Drive answers 403) — enable it under APIs & Services, then Sync now. Also
 make sure you ticked the Drive checkbox on Google's consent screen and that
-sign-in popups are not blocked. If the Google window opens and closes with
+sign-in popups are not blocked. A "timed out" failure means the Google window
+never reported back — finish it instead of closing it early, allow popups for
+this site, and allow third-party cookies for `accounts.google.com` (without
+them the login cannot return to the app). If the Google window opens and closes with
 nothing happening, allow popups for this site and try again — the exact
 reason is recorded under Sync → History. That History page also has a
 **Copy diagnostics** button: if sync looks wrong (e.g. pill says sign-in is
 needed while the dialog shows you signed in), open it right after the failure
 and send the text — it shows token state, last sync and recent events.
+
+**Sync now spins forever on the installed home-screen app (iPhone).**
+That build cannot use popups, so sign-in goes through a full-page Google
+redirect instead. If Google answers `redirect_uri_mismatch`, the app's
+address is missing from the client's **Authorized redirect URIs** — add it
+(see Hosting above), then Sync now again.
+
+**Calendar says "needs its permission" and Sync now does nothing / nothing appears in Google Calendar / reminders land in the main calendar instead of "DoTo".**
+Only tasks with Details → Reminder set create events (in the "DoTo" Google
+calendar, or your main calendar if creation is not allowed) — dateless tasks
+need a due date first. If you signed in before a Calendar scope was added,
+tap Sync now once to re-grant it (allow the popup and tick the Calendar
+checkboxes — "DoTo" needs the list + app-created scopes, not just events).
+"Google Calendar API is off" means enabling the API in your Cloud
+project, then Sync now. Calendar errors also show inside Sync & Settings and
+under Sync → History.
 
 **The weather card is empty.**
 It needs location permission (or IP-based fallback) and internet. Everything else works offline.
